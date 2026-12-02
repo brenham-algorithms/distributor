@@ -16,7 +16,7 @@
 # outside Docker. docker stop sends SIGINT (see STOPSIGNAL), which the subscriber
 # handles like Ctrl+C: it unsubscribes, stops both hubs and closes Redis.
 
-# --- Build stage: dependencies into a virtualenv (git is needed for projectx-client) ---
+# Build stage: dependencies into a virtualenv (git is needed for projectx-client)
 FROM python:3.12-slim AS build
 
 RUN apt-get update \
@@ -34,7 +34,7 @@ RUN pip install --no-cache-dir --upgrade pip setuptools \
     && python -c "import tomllib; print('\n'.join(tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']))" > requirements.txt \
     && pip install --no-cache-dir -r requirements.txt
 
-# --- Runtime stage ---
+# Runtime stage
 FROM python:3.12-slim
 
 COPY --from=build /opt/venv /opt/venv
