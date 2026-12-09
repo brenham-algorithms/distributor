@@ -8,11 +8,12 @@ dependencies = [
     "isort>=8.0.1",
     "black>=26.5.1",
     "mypy>=2.1.0",
-    "signalrcore>=1.0.2",
+    "signalrcore==1.1.0",
     "PyYAML>=6.0.3",
     "types-PyYAML>=6.0.12",
     "pydantic>=2.13.4",
     "redis>=8.0.1",
+    "pytest>=8.0",
 ]
 
 [build-system]
