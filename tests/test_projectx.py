@@ -290,18 +290,21 @@ def test_closed_hub_is_rebuilt_at_next_check_with_fresh_login(h):
 
 def test_replaced_hub_callbacks_are_ignored(h):
     h.start_hubs()
-    old = h.sub.market_hub
+    old, user = h.sub.market_hub, h.sub.user_hub
     h.handshake(old)
-    h.server_close(old)
-    h.advance(5)
+    h.handshake(user)
+
+    # Replaced for silence, so its socket is still open while it is being stopped
+    h.advance(65, ping_every=[user])
     new = h.sub.market_hub
+    assert new is not old and not h.socket(old).closed
     h.handshake(new)
     sent_before = list(h.socket(new).sent)
 
-    # A late open, trade or close from the old hub changes nothing
-    old.transport._on_open()
+    # A late trade, open or close from the old hub changes nothing
     h.send_trades(old, "CON.F.US.MES.Z26", [trade(99)])
-    old.transport._on_close()
+    old.transport._on_open()
+    h.server_close(old)
 
     assert h.socket(new).sent == sent_before
     assert h.redis.published == []
