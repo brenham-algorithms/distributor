@@ -295,7 +295,7 @@ def test_replaced_hub_callbacks_are_ignored(h):
     h.handshake(user)
 
     # Replaced for silence, so its socket is still open while it is being stopped
-    h.advance(65, ping_every=[user])
+    h.advance(35, ping_every=[user])
     new = h.sub.market_hub
     assert new is not old and not h.socket(old).closed
     h.handshake(new)
@@ -385,7 +385,7 @@ def test_pings_keep_a_quiet_hub_alive_and_silence_rebuilds_it(h):
     h.advance(3600, ping_every=[market, user])  # an hour of a closed market
     assert h.sub.market_hub is market and h.sub.user_hub is user
 
-    h.advance(55, ping_every=[user])
+    h.advance(25, ping_every=[user])
     assert h.sub.market_hub is market
     h.advance(10, ping_every=[user])
     assert h.sub.market_hub is not market

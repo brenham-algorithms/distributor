@@ -46,8 +46,9 @@ class ProjectXSubscriberParams(BaseModel):
 
 
 # If a connected hub receives nothing (events or server keep-alive pings) for this
-# long, it is presumed dead (e.g. a half-open socket) and rebuilt.
-STALE_AFTER_SECONDS = 60
+# long, it is presumed dead (e.g. a half-open socket) and rebuilt. The server pings
+# about every 15s, so this is two missed pings.
+STALE_AFTER_SECONDS = 30
 # A hub that has not completed its handshake this long after start() is rebuilt.
 CONNECT_TIMEOUT_SECONDS = 30
 WATCHDOG_INTERVAL_SECONDS = 5
